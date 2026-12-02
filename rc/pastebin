@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# PROVIDE: pastebin
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="pastebin"
+rcvar="pastebin_enable"
+
+load_rc_config $name
+
+: ${pastebin_enable:="NO"}
+: ${pastebin_user:="kano"}
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-P ${pidfile} -r -f /home/kano/.cloudflared/pastebin/start-pastebin"
+
+run_rc_command "$1"
